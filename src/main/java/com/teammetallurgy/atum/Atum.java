@@ -8,6 +8,7 @@ import com.teammetallurgy.atum.commands.AtumWeather;
 import com.teammetallurgy.atum.entity.ai.brain.sensor.AtumSensorTypes;
 import com.teammetallurgy.atum.init.*;
 import com.teammetallurgy.atum.integration.IntegrationHandler;
+import com.teammetallurgy.atum.integration.fallingtrees.DeadwoodFallingTree;
 import com.teammetallurgy.atum.misc.AtumConfig;
 import com.teammetallurgy.atum.network.NetworkHandler;
 import com.teammetallurgy.atum.world.SandstormHandler;
@@ -27,6 +28,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -80,6 +82,9 @@ public class Atum {
 
     private void setupCommon(FMLCommonSetupEvent event) {
         IntegrationHandler.INSTANCE.init();
+        if (ModList.get().isLoaded("efallingtrees")) {
+            event.enqueueWork(DeadwoodFallingTree::register);
+        }
         event.enqueueWork(AtumRecipes::addBrewingRecipes);
         event.enqueueWork(AtumBlocks::setBlockInfo);
         event.enqueueWork(AtumItems::setItemInfo);

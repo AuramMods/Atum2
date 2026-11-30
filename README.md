@@ -8,7 +8,7 @@ Use Java 17, Forge 47.x, and Curios for Forge 1.20.1. Run `./gradlew build` to p
 
 Build and verify all JARs locally using the machine’s Gradle cache. Keep GitHub Actions out of the build and release workflow.
 
-Optional integrations include JEI, CraftTweaker, The One Probe, Jade, and Tips. Jade carries forward the limestone-door disguise and date-growth tooltips from the original Waila integration.
+Optional integrations include JEI, CraftTweaker, The One Probe, Jade, Tips, and Enhanced Falling Trees. Jade carries forward the limestone-door disguise and date-growth tooltips from the original Waila integration. With Enhanced Falling Trees installed, natural Deadwood trunks and their attached branches can fall together.
 
 ## Field Guide to Atum
 
